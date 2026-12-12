@@ -1,0 +1,5 @@
+*.retry
+*.log
+venv/
+collections/
+__pycache__/

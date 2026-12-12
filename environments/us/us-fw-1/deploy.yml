@@ -1,0 +1,30 @@
+---
+- name: Deploy US Firewall 1
+
+  hosts: us-fw-1
+
+  gather_facts: false
+
+  collections:
+
+    - fortinet.fortios
+
+  vars_files:
+
+    - vars/main.yml
+
+    - vars/addresses.yml
+
+    - vars/firewall-policy.yml
+
+    - vars/central-snat.yml
+
+    - vars/dnat-vips.yml
+
+    - vars/profiles.yml
+
+    - vars/vpn.yml
+
+  tasks:
+
+    - import_tasks: ../../../templates/fortigate-config-reference/tasks/main.yml

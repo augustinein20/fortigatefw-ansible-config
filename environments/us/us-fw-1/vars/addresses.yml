@@ -1,0 +1,21 @@
+firewall_addresses:
+
+  - name: OUTSIDE-PC
+    subnet: 192.168.1.100 255.255.255.255
+    associated_interface: port1
+
+  - name: WEB-SERVER-OUTSIDE
+    subnet: 192.168.1.200 255.255.255.255
+    associated_interface: port1
+
+  - name: WEB-SERVER-INSIDE
+    subnet: 10.10.10.100 255.255.255.255
+    associated_interface: port2
+
+  - name: INSIDE-PC
+    subnet: 10.10.10.101 255.255.255.255
+    associated_interface: port2
+
+  - name: INSIDE-PC-1
+    subnet: 10.10.10.102 255.255.255.255
+    associated_interface: port2

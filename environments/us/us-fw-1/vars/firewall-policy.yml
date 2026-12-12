@@ -1,0 +1,91 @@
+firewall_policies:
+
+  - policyid: 1
+
+    name: INBOUND-POLICY
+
+    srcintf:
+
+      - name: port1
+
+    dstintf:
+
+      - name: port2
+
+    srcaddr:
+
+      - name: OUTSIDE-PC
+
+    dstaddr:
+
+      - name: WEB-SERVER-INSIDE
+
+    action: accept
+
+    schedule: always
+
+    service:
+
+      - name: ALL
+
+    logtraffic: all
+
+  - policyid: 2
+
+    name: OUTBOUND-POLICY
+
+    srcintf:
+
+      - name: port2
+
+    dstintf:
+
+      - name: port1
+
+    srcaddr:
+
+      - name: INSIDE-PC
+
+    dstaddr:
+
+      - name: all
+
+    action: accept
+
+    schedule: always
+
+    service:
+
+      - name: ALL
+
+    logtraffic: all
+
+  - policyid: 3
+
+    name: OUTBOUND-POLICY-1
+
+    srcintf:
+
+      - name: port2
+
+    dstintf:
+
+      - name: port1
+
+    srcaddr:
+
+      - name: INSIDE-PC-1
+
+    dstaddr:
+
+      - name: all
+
+    action: accept
+
+    schedule: always
+
+    service:
+
+      - name: ALL
+
+    logtraffic: all

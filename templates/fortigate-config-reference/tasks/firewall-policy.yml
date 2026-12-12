@@ -1,0 +1,34 @@
+# ---
+# - name: Configure FortiGate firewall policies
+#   fortinet.fortios.fortios_firewall_policy:
+#     vdom: "{{ vdom }}"
+#     state: present
+#     firewall_policy:
+#       policyid: "{{ item.policyid }}"
+#       name: "{{ item.name }}"
+#       srcintf: "{{ item.srcintf }}"
+#       dstintf: "{{ item.dstintf }}"
+#       action: "{{ item.action }}"
+#       srcaddr: "{{ item.srcaddr }}"
+#       dstaddr: "{{ item.dstaddr }}"
+#       schedule: "{{ item.schedule }}"
+#       service: "{{ item.service }}"
+#       logtraffic: "{{ item.logtraffic }}"
+#       status: enable
+#   loop: "{{ firewall_policies | default([]) }}"
+#   loop_control:
+#     label: "{{ item.name }}"
+
+
+---
+- name: Configure firewall policies
+
+  fortinet.fortios.fortios_firewall_policy:
+
+    vdom: "{{ vdom }}"
+
+    state: present
+
+    firewall_policy: "{{ item }}"
+
+  loop: "{{ firewall_policies }}"

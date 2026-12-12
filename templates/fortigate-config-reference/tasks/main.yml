@@ -1,0 +1,43 @@
+# ---
+# - name: Configure address objects
+#   ansible.builtin.import_tasks: addresses.yml
+#   tags:
+#     - addresses
+
+# - name: Configure firewall policies
+#   ansible.builtin.import_tasks: firewall-policy.yml
+#   tags:
+#     - firewall-policy
+
+# - name: Configure DNAT and VIPs
+#   ansible.builtin.import_tasks: dnat-vips.yml
+#   tags:
+#     - dnat-vips
+
+# - name: Configure Central SNAT
+#   ansible.builtin.import_tasks: central-snat.yml
+#   tags:
+#     - central-snat
+
+# - name: Configure security profiles
+#   ansible.builtin.import_tasks: profiles.yml
+#   tags:
+#     - profiles
+
+# - name: Configure VPN
+#   ansible.builtin.import_tasks: vpn.yml
+#   tags:
+#     - vpn
+
+---
+- import_tasks: addresses.yml
+
+- import_tasks: firewall-policy.yml
+
+- import_tasks: dnat-vips.yml
+
+- import_tasks: central-snat.yml
+
+- import_tasks: profiles.yml
+
+- import_tasks: vpn.yml

@@ -1,0 +1,28 @@
+# ---
+# - name: Configure FortiGate Virtual IPs
+#   fortinet.fortios.fortios_firewall_vip:
+#     vdom: "{{ vdom }}"
+#     state: present
+#     firewall_vip:
+#       name: "{{ item.name }}"
+#       extip: "{{ item.extip }}"
+#       mappedip: "{{ item.mappedip }}"
+#       extintf: "{{ item.extintf }}"
+#       arp_reply: "{{ item.arp_reply | default('enable') }}"
+#   loop: "{{ firewall_vips | default([]) }}"
+#   loop_control:
+#     label: "{{ item.name }}"
+
+
+---
+- name: Configure VIPs
+
+  fortinet.fortios.fortios_firewall_vip:
+
+    vdom: "{{ vdom }}"
+
+    state: present
+
+    firewall_vip: "{{ item }}"
+
+  loop: "{{ firewall_vips }}"
