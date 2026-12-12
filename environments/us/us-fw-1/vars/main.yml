@@ -1,1 +1,7 @@
 vdom: root
+
+fortigate_host: "{{ ansible_host }}"
+
+fortigate_username: "{{ lookup('env','FORTIGATE_USERNAME') }}"
+
+fortigate_password: "{{ lookup('env','FORTIGATE_PASSWORD') }}"

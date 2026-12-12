@@ -1,7 +1,7 @@
 ---
 - name: Validate US Firewall 1
 
-  hosts: us-fw-1
+  hosts: us_firewalls
 
   gather_facts: false
 
