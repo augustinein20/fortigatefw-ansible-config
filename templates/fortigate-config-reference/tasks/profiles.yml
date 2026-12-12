@@ -1,0 +1,31 @@
+# ---
+# - name: Configure Antivirus profiles
+#   fortinet.fortios.fortios_antivirus_profile:
+#     vdom: "{{ vdom }}"
+#     state: present
+#     antivirus_profile: "{{ item }}"
+#   loop: "{{ antivirus_profiles | default([]) }}"
+#   loop_control:
+#     label: "{{ item.name }}"
+
+# - name: Configure Web Filter profiles
+#   fortinet.fortios.fortios_webfilter_profile:
+#     vdom: "{{ vdom }}"
+#     state: present
+#     webfilter_profile: "{{ item }}"
+#   loop: "{{ webfilter_profiles | default([]) }}"
+#   loop_control:
+#     label: "{{ item.name }}"
+
+---
+- name: Configure Antivirus Profiles
+
+  fortinet.fortios.fortios_antivirus_profile:
+
+    vdom: "{{ vdom }}"
+
+    state: present
+
+    antivirus_profile: "{{ item }}"
+
+  loop: "{{ antivirus_profiles }}"

@@ -1,0 +1,41 @@
+central_snat_rules:
+
+  - policyid: 1
+
+    srcintf:
+
+      - name: port2
+
+    dstintf:
+
+      - name: port1
+
+    orig_addr:
+
+      - name: INSIDE-PC
+
+    dst_addr:
+
+      - name: all
+
+  - policyid: 2
+
+    srcintf:
+
+      - name: port2
+
+    dstintf:
+
+      - name: port1
+
+    orig_addr:
+
+      - name: INSIDE-PC-1
+
+    dst_addr:
+
+      - name: all
+
+    nat_ippool:
+
+      - name: PAT-POOL

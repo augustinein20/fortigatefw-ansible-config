@@ -1,0 +1,34 @@
+# ---
+# - name: Configure IPsec Phase 1
+#   fortinet.fortios.fortios_vpn_ipsec_phase1_interface:
+#     vdom: "{{ vdom }}"
+#     state: present
+#     vpn_ipsec_phase1_interface:
+#       name: "{{ item.name }}"
+#       interface: "{{ item.interface }}"
+#       ike_version: "{{ item.ike_version }}"
+#       remote_gw: "{{ item.remote_gw }}"
+#       authmethod: psk
+#       psksecret: "{{ item.psksecret }}"
+#       proposal: "{{ item.proposal }}"
+#       dhgrp: "{{ item.dhgrp }}"
+#       nattraversal: enable
+#       dpd: on-idle
+#   loop: "{{ ipsec_phase1 | default([]) }}"
+#   loop_control:
+#     label: "{{ item.name }}"
+#   no_log: true
+
+
+---
+- name: Configure Phase1
+
+  fortinet.fortios.fortios_vpn_ipsec_phase1_interface:
+
+    vdom: "{{ vdom }}"
+
+    state: present
+
+    vpn_ipsec_phase1_interface: "{{ item }}"
+
+  loop: "{{ ipsec_phase1 }}"

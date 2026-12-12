@@ -1,0 +1,11 @@
+firewall_vips:
+
+  - name: OUT_TO_IN
+
+    extip: 192.168.1.200
+
+    mappedip:
+
+      - range: 10.10.10.100
+
+    extintf: port1
