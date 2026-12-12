@@ -59,8 +59,8 @@ pipeline {
                 ]) {
 
                     sh '''
-                    export ANSIBLE_NET_USERNAME=$FORTIGATE_USERNAME
-                    export ANSIBLE_NET_PASSWORD=$FORTIGATE_PASSWORD
+                    export FORTIGATE_USERNAME=$FORTIGATE_USERNAME
+                    export FORTIGATE_PASSWORD=$FORTIGATE_PASSWORD
 
                     ansible-playbook environments/us/us-fw-1/deploy.yml
                     '''

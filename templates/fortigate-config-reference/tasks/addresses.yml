@@ -1,20 +1,13 @@
-# ---
-# - name: Configure FortiGate address objects
-#   fortinet.fortios.fortios_firewall_address:
-#     vdom: "{{ vdom }}"
-#     state: present
-#     firewall_address:
-#       name: "{{ item.name }}"
-#       subnet: "{{ item.subnet }}"
-#       associated_interface: "{{ item.associated_interface }}"
-#   loop: "{{ firewall_addresses | default([]) }}"
-#   loop_control:
-#     label: "{{ item.name }}"
-
 ---
-- name: Configure address objects
+- name: Configure FortiGate address objects
 
   fortinet.fortios.fortios_firewall_address:
+
+    host: "{{ fortigate_host }}"
+
+    username: "{{ fortigate_username }}"
+
+    password: "{{ fortigate_password }}"
 
     vdom: "{{ vdom }}"
 
@@ -28,4 +21,4 @@
 
       associated_interface: "{{ item.associated_interface }}"
 
-  loop: "{{ firewall_addresses }}"
+  loop: "{{ firewall_addresses | default([]) }}"

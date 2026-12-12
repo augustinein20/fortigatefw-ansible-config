@@ -1,24 +1,13 @@
-# ---
-# - name: Configure FortiGate Central SNAT mappings
-#   fortinet.fortios.fortios_firewall_central_snat_map:
-#     vdom: "{{ vdom }}"
-#     state: present
-#     firewall_central_snat_map:
-#       policyid: "{{ item.policyid }}"
-#       srcintf: "{{ item.srcintf }}"
-#       dstintf: "{{ item.dstintf }}"
-#       orig_addr: "{{ item.orig_addr }}"
-#       dst_addr: "{{ item.dst_addr }}"
-#       nat: "{{ item.nat | default('enable') }}"
-#       nat_ippool: "{{ item.nat_ippool | default(omit) }}"
-#   loop: "{{ central_snat_rules | default([]) }}"
-#   loop_control:
-#     label: "Central SNAT rule {{ item.policyid }}"
-
 ---
 - name: Configure Central SNAT
 
   fortinet.fortios.fortios_firewall_central_snat_map:
+
+    host: "{{ fortigate_host }}"
+
+    username: "{{ fortigate_username }}"
+
+    password: "{{ fortigate_password }}"
 
     vdom: "{{ vdom }}"
 
@@ -26,4 +15,4 @@
 
     firewall_central_snat_map: "{{ item }}"
 
-  loop: "{{ central_snat_rules }}"
+  loop: "{{ central_snat_rules | default([]) }}"
