@@ -2,6 +2,14 @@ pipeline {
 
     agent any
 
+    options {
+
+        buildDiscarder(logRotator(numToKeepStr: '20'))
+
+        disableConcurrentBuilds()
+
+    }
+
     triggers {
 
         pollSCM('H/2 * * * *')
@@ -59,10 +67,11 @@ pipeline {
                 ]) {
 
                     sh '''
-                    export FORTIGATE_USERNAME=$FORTIGATE_USERNAME
-                    export FORTIGATE_PASSWORD=$FORTIGATE_PASSWORD
-
-                    ansible-playbook environments/us/us-fw-1/deploy.yml
+                    ansible-playbook \
+                    -i inventory/hosts.ini \
+                    -e ansible_user="$FORTIGATE_USERNAME" \
+                    -e ansible_password="$FORTIGATE_PASSWORD" \
+                    environments/us/us-fw-1/deploy.yml
                     '''
 
                 }
@@ -82,4 +91,21 @@ pipeline {
         }
 
     }
+
+    post {
+
+        success {
+
+            echo 'FortiGate Ansible deployment completed successfully.'
+
+        }
+
+        failure {
+
+            echo 'FortiGate Ansible deployment failed.'
+
+        }
+
+    }
+
 }
