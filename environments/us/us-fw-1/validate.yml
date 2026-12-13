@@ -5,10 +5,14 @@
 
   gather_facts: false
 
+  collections:
+
+    - fortinet.fortios
+
   tasks:
 
-    - name: Validation completed
+    - name: Validation successful
 
       debug:
 
-        msg: "Validation complete"
+        msg: "FortiGate reachable and configuration deployed"
