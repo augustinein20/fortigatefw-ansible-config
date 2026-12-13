@@ -2,18 +2,27 @@
 
 FW_IP=$1
 
+SSH_OPTS="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+
 echo "========== ADDRESS =========="
 
-ssh admin@${FW_IP} "show firewall address"
+ssh ${SSH_OPTS} admin@${FW_IP} \
+"show firewall address"
 
+echo ""
 echo "========== POLICY =========="
 
-ssh admin@${FW_IP} "show firewall policy"
+ssh ${SSH_OPTS} admin@${FW_IP} \
+"show firewall policy"
 
+echo ""
 echo "========== VIP =========="
 
-ssh admin@${FW_IP} "show firewall vip"
+ssh ${SSH_OPTS} admin@${FW_IP} \
+"show firewall vip"
 
+echo ""
 echo "========== CENTRAL SNAT =========="
 
-ssh admin@${FW_IP} "show firewall central-snat-map"
+ssh ${SSH_OPTS} admin@${FW_IP} \
+"show firewall central-snat-map"
