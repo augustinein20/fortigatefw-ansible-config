@@ -3,12 +3,6 @@
 
   fortinet.fortios.fortios_firewall_address:
 
-    host: "{{ fortigate_host }}"
-
-    username: "{{ fortigate_username }}"
-
-    password: "{{ fortigate_password }}"
-
     vdom: "{{ vdom }}"
 
     state: present

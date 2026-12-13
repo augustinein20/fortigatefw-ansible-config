@@ -3,12 +3,6 @@
 
   fortinet.fortios.fortios_antivirus_profile:
 
-    host: "{{ fortigate_host }}"
-
-    username: "{{ fortigate_username }}"
-
-    password: "{{ fortigate_password }}"
-
     vdom: "{{ vdom }}"
 
     state: present
