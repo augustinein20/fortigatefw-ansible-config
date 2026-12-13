@@ -84,7 +84,29 @@ pipeline {
 
             steps {
 
-                sh './scripts/validate.sh 192.168.1.25'
+                withCredentials([
+
+                    usernamePassword(
+
+                        credentialsId: 'fortigate-us-fw-1-creds',
+
+                        usernameVariable: 'FORTIGATE_USERNAME',
+
+                        passwordVariable: 'FORTIGATE_PASSWORD'
+
+                    )
+
+                ]) {
+
+                    sh '''
+                    ansible-playbook \
+                    -i inventory/hosts.ini \
+                    -e ansible_user="$FORTIGATE_USERNAME" \
+                    -e ansible_password="$FORTIGATE_PASSWORD" \
+                    environments/us/us-fw-1/validate.yml
+                    '''
+
+                }
 
             }
 
@@ -103,6 +125,12 @@ pipeline {
         failure {
 
             echo 'FortiGate Ansible deployment failed.'
+
+        }
+
+        always {
+
+            echo 'Pipeline execution completed.'
 
         }
 
